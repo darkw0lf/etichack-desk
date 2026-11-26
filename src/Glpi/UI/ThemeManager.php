@@ -49,7 +49,7 @@ use function Safe\scandir;
  */
 class ThemeManager
 {
-    public const DEFAULT_THEME = 'auror';
+    public const DEFAULT_THEME = 'etichack';
     public const CORE_THEME_ROOT = GLPI_ROOT . '/css/palettes/';
 
     private array $core_themes = [];
@@ -80,6 +80,7 @@ class ThemeManager
                 new Theme('clockworkorange', 'Clockwork Orange', false, false),
                 new Theme('dark', 'Dark', false, false),
                 new Theme('darker', 'Darker', true, false),
+                new Theme('etichack', 'Etichack', false, false),
                 new Theme('flood', 'Flood', false, false),
                 new Theme('greenflat', 'Green Flat', false, false),
                 new Theme('hipster', 'Hipster', false, false),

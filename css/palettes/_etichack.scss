@@ -1,0 +1,53 @@
+/*!
+ * ---------------------------------------------------------------------
+ *
+ * GLPI - Gestionnaire Libre de Parc Informatique
+ *
+ * http://glpi-project.org
+ *
+ * @copyright 2015-2026 Teclib' and contributors.
+ * @copyright 2003-2014 by the INDEPNET Development Team.
+ * @licence   https://www.gnu.org/licenses/gpl-3.0.html
+ *
+ * ---------------------------------------------------------------------
+ *
+ * LICENSE
+ *
+ * This file is part of GLPI.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ * ---------------------------------------------------------------------
+ */
+
+// Palette du fork Etichack Desk (thème par défaut)
+:root[data-glpi-theme="etichack"] {
+    --tblr-primary-rgb: 20, 184, 166; // #14b8a6 (teal Etichack)
+    --tblr-primary-fg: #042f2a;
+    --tblr-link-color-rgb: 14, 116, 144; // #0e7490
+    --glpi-mainmenu-bg: #0f2a3d; // bleu nuit Etichack
+    --glpi-mainmenu-fg: #f1f5f9;
+    --glpi-mainmenu-fg-muted: #f1f5f999;
+    --glpi-helpdesk-header: hsl(204deg, 45%, 86%);
+    --glpi-form-header-fg: #0e7490;
+    --glpi-palette-color-1: #0f2a3d;
+    --glpi-palette-color-2: #fff;
+    --glpi-palette-color-3: #0e7490;
+    --glpi-palette-color-4: #14b8a6;
+
+    // Helpdesk header
+    --glpi-illustrations-gradient-1: hsl(186deg, 45%, 92%);
+    --glpi-illustrations-gradient-2: hsl(186deg, 55%, 70%);
+    --glpi-illustrations-gradient-3: hsl(200deg, 60%, 30%);
+}
