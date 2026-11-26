@@ -32,13 +32,13 @@ Pour une instance existante déjà installée avec un autre thème : *Configurat
 
 ## Suivre les nouvelles versions de GLPI
 
-Le premier commit (`upstream/12.0.2`) est l'archive officielle non modifiée. Pour passer à une version ultérieure :
+La branche `upstream` contient uniquement les archives officielles de GLPI, sans modification (12.0.2 au départ). Pour passer à une version ultérieure :
 
 ```bash
-git checkout -b upstream-next upstream/12.0.2
+git checkout upstream
 git rm -rq . && tar xzf glpi-<version>.tgz --strip-components=1
-git add -A && git commit -m "Import GLPI <version>" && git tag upstream/<version>
-git checkout main && git merge upstream-next
+git add -A && git commit -m "Import GLPI <version>"
+git checkout main && git merge upstream
 # Puis réappliquer ce qui est généré :
 python3 branding/brand_locales.py locales           # traductions rebrandées
 python3 branding/make_logo.py public/pics           # si GLPI a modifié ses logos
