@@ -1,0 +1,12 @@
+.git
+.gitignore
+.dockerignore
+.env
+.env.*
+docker-compose*.yml
+Dockerfile
+branding
+config/config_db.php
+config/glpicrypt.key
+config/local_define.php
+files/_*

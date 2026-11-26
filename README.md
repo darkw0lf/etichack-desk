@@ -20,7 +20,48 @@ Fonctionnellement, c'est GLPI 12.0.2 à l'identique : seule l'identité visuelle
 
 Les mentions techniques qui désignent réellement GLPI (agent GLPI, version de GLPI, marketplace, GLPI Network, intégrité du code) sont volontairement conservées.
 
-## Installation
+## Installation avec Docker (recommandé)
+
+```bash
+git clone https://github.com/darkw0lf/etichack-desk.git && cd etichack-desk
+cp .env.example .env        # puis remplacer les mots de passe
+docker compose up -d --build
+```
+
+Etichack Desk est ensuite accessible sur `http://<serveur>:8080`. Le premier démarrage installe la base automatiquement (1 à 2 minutes) : suivez-le avec `docker compose logs -f app` jusqu'au message « Etichack Desk prêt ».
+
+La pile contient trois services :
+
+| Service | Rôle |
+|---|---|
+| `app` | Etichack Desk sur Apache + PHP 8.3 (Ubuntu 24.04) |
+| `cron` | Exécute les tâches automatiques (`front/cron.php`) toutes les 60 s : mails, SLA, nettoyage… |
+| `db` | MariaDB 11.4 |
+
+Variables principales du fichier `.env` :
+
+| Variable | Rôle |
+|---|---|
+| `HTTP_PORT` | Port exposé sur l'hôte (8080 par défaut) |
+| `DB_PASSWORD`, `DB_ROOT_PASSWORD` | Mots de passe MariaDB (obligatoires) |
+| `ETICHACK_ADMIN_PASSWORD` | Mot de passe du super-admin `glpi` appliqué au 1er démarrage. S'il est renseigné, les comptes de démonstration `tech`, `normal` et `post-only` sont désactivés |
+| `ETICHACK_LANG` | Langue par défaut (`fr_FR`) |
+
+Les données (configuration, clé de chiffrement, documents, logs) sont dans le volume `app_data`, la base dans `db_data`. Le code de l'image appartient à root et n'est pas modifiable par le serveur web.
+
+Commandes utiles :
+
+```bash
+docker compose exec -u www-data app php bin/console system:status     # état du système
+docker compose exec -u www-data app php bin/console cache:clear       # vider le cache
+docker compose exec -T db sh -c 'mariadb-dump -uroot -p"$MARIADB_ROOT_PASSWORD" "$MARIADB_DATABASE"' > sauvegarde.sql   # sauvegarde de la base
+```
+
+Mise à jour vers une nouvelle version du fork : `git pull && docker compose up -d --build`. Le schéma de la base est migré automatiquement au démarrage.
+
+En production, placez un reverse proxy HTTPS (Traefik, Caddy, nginx) devant le port 8080.
+
+## Installation manuelle
 
 Identique à GLPI 12 : voir [INSTALL.md](INSTALL.md) et la [documentation GLPI](https://glpi-install.readthedocs.io/).
 

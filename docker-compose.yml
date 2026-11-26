@@ -1,0 +1,62 @@
+# Etichack Desk (fork de GLPI 12) — pile Docker Compose
+# Démarrage :  cp .env.example .env  (puis éditer les mots de passe)  &&  docker compose up -d --build
+name: etichack-desk
+
+services:
+  app:
+    build: .
+    image: etichack-desk:12.0.2
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment: &app-env
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-etichackdesk}
+      DB_USER: ${DB_USER:-etichackdesk}
+      DB_PASSWORD: ${DB_PASSWORD:?Définissez DB_PASSWORD dans .env}
+      ETICHACK_LANG: ${ETICHACK_LANG:-fr_FR}
+      ETICHACK_ADMIN_PASSWORD: ${ETICHACK_ADMIN_PASSWORD:-}
+      TZ: ${TZ:-Europe/Paris}
+    volumes:
+      - app_data:/var/glpi
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+
+  cron:
+    image: etichack-desk:12.0.2
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_started
+    entrypoint: ["etichack-desk-cron"]
+    environment: *app-env
+    volumes:
+      - app_data:/var/glpi
+    healthcheck:
+      disable: true
+
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-etichackdesk}
+      MARIADB_USER: ${DB_USER:-etichackdesk}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Définissez DB_PASSWORD dans .env}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Définissez DB_ROOT_PASSWORD dans .env}
+      TZ: ${TZ:-Europe/Paris}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./docker/mariadb-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  app_data:
+  db_data:
