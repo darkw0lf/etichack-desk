@@ -94,7 +94,7 @@
    {{ fields.htmlField(
       '',
       btn_check_updates,
-      "GLPI " ~ constant('GLPI_VERSION') ~ " Copyright (C) 2015-" ~ constant('GLPI_YEAR') ~ " Teclib' and contributors",
+      config('app_name') ~ " (basé sur GLPI " ~ constant('GLPI_VERSION') ~ ") Copyright (C) 2015-" ~ constant('GLPI_YEAR') ~ " Teclib' and contributors",
       {
          full_width: true
       }

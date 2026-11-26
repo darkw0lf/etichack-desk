@@ -2344,7 +2344,8 @@ class MailCollector extends CommonDBTM
             /** @var DBmysql $DB */
             global $DB;
 
-            $tags = ['GLPI'];
+            // 'GLPI' conservé pour reconnaître les réponses aux mails envoyés avant le rebranding
+            $tags = ['GLPI', NotificationTarget::DEFAULT_SUBJECT_TAG];
             $iterator = $DB->request([
                 'SELECT'   => 'notification_subject_tag',
                 'DISTINCT' => true,

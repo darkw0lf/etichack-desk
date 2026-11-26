@@ -111,7 +111,7 @@ abstract class NotificationTargetCommonITILObject extends NotificationTarget
         ));
 
         if (empty($perso_tag)) {
-            $perso_tag = 'GLPI';
+            $perso_tag = NotificationTarget::DEFAULT_SUBJECT_TAG;
         }
 
         return sprintf("[$perso_tag #%07d] ", $this->obj->getID());

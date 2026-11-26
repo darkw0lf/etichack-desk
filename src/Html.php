@@ -5498,8 +5498,9 @@ JS);
      */
     public static function getCopyrightMessage($withVersion = true)
     {
-        $message = "<a href=\"https://glpi-project.org/\" title=\"Powered by Teclib and contributors\" class=\"copyright\">";
-        $message .= "GLPI ";
+        $message = "<a href=\"https://etichack.com/\" class=\"copyright\">Etichack Desk</a> &middot; ";
+        $message .= "<a href=\"https://glpi-project.org/\" title=\"Powered by Teclib and contributors\" class=\"copyright\">";
+        $message .= "basé sur GLPI ";
         // if required, add GLPI version (eg not for login page)
         if ($withVersion) {
             $message .= htmlescape(GLPI_VERSION) . " ";

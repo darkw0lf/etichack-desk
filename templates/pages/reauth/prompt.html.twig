@@ -34,7 +34,7 @@
 
 {% block logo_block %}
    <a href="{{ index_path() }}" title="{{ __('Home') }}">
-      <span class="glpi-logo mb-4" title="GLPI"></span>
+      <span class="glpi-logo mb-4" title="{{ config('app_name') }}"></span>
    </a>
 {% endblock %}
 
