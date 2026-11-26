@@ -1,161 +1,58 @@
-![GLPI Logo](https://raw.githubusercontent.com/glpi-project/glpi/main/public/pics/logos/logo-GLPI-250-black.png)
+![Etichack Desk](public/pics/logos/logo-GLPI-250-black.png)
 
-![GLPI CI](https://github.com/glpi-project/glpi/workflows/GLPI%20CI/badge.svg?branch=9.5%2Fbugfixes)
-[![Github All Releases](https://img.shields.io/github/downloads/glpi-project/glpi/total.svg)](#download)
-[![Twitter Follow](https://img.shields.io/twitter/follow/GLPI_PROJECT.svg?style=social&label=Follow)](https://twitter.com/GLPI_PROJECT)
+# Etichack Desk
 
+**Etichack Desk** est un fork rebrandé de [GLPI](https://glpi-project.org/) 12.0.2, l'outil libre de gestion de parc et de service desk (ITIL). Il est maintenu par [Etichack](https://etichack.com/) — Pascal Sené, formateur et consultant cybersécurité.
 
-## About GLPI
+Fonctionnellement, c'est GLPI 12.0.2 à l'identique : seule l'identité visuelle change. Les plugins, l'agent GLPI, l'API et les mises à jour de schéma restent compatibles.
 
-GLPI stands for **Gestionnaire Libre de Parc Informatique** is a Free Asset and IT Management Software package, that provides ITIL Service Desk features, licenses tracking and software auditing.
+## Ce qui diffère de GLPI
 
-Major GLPI Features:
+| Élément | Modification |
+|---|---|
+| Nom de l'application | `app_name` = « Etichack Desk » (titre des onglets, 2FA, pied des notifications) |
+| Logos et favicon | Remplacés (mêmes noms de fichiers, donc aucun CSS à toucher). Sources SVG dans `public/pics/logos/sources/` |
+| Thème | Nouvelle palette **Etichack** (bleu nuit `#0f2a3d` + teal `#14b8a6`), thème par défaut des nouvelles installations |
+| Pied de page / À propos | « Etichack Desk · basé sur GLPI x.y.z Copyright Teclib' and contributors » |
+| Sujet des mails | Étiquette par défaut `[Etichack Desk #0000123]` au lieu de `[GLPI #0000123]` (les réponses aux anciens mails `[GLPI #…]` restent reconnues par le collecteur) |
+| Exports PDF | Créateur, auteur et pied de page au nom d'Etichack Desk |
+| Traductions | 15 chaînes d'identité rebrandées (installation, connexion, « Utiliser Etichack Desk »…) en `fr_FR`, `fr_BE`, `fr_CA`, `en_GB`, `en_US` — uniquement dans les `.mo` compilés |
 
-* **Service Asset and Configuration Management (SACM)**: Manages your IT assets and configurations, tracks computers, peripherals, network printers, and their associated components. With native dynamic inventory management from version 10 onwards, you can maintain an up-to-date configuration database, ensuring accurate and timely information about your assets.
+Les mentions techniques qui désignent réellement GLPI (agent GLPI, version de GLPI, marketplace, GLPI Network, intégrité du code) sont volontairement conservées.
 
-* **Request Fulfillment**: Streamlines request fulfillment processes, making it easy to manage service requests, incidents, and problems efficiently. This ensures that user requests are handled promptly and professionally, enhancing overall service quality.
+## Installation
 
-* **Incident and Problem Management**: Supports efficient handling of ITIL's Incident Management and Problem Management processes. Ensures that issues are addressed promptly, root causes are identified, and preventive measures are taken.
+Identique à GLPI 12 : voir [INSTALL.md](INSTALL.md) et la [documentation GLPI](https://glpi-install.readthedocs.io/).
 
-* **Change Management**: Supports change management processes, enabling you to plan, review, and implement changes in a controlled and standardized manner. This helps minimize disruptions and risks associated with changes to your IT environment.
+```bash
+php bin/console db:install -H <hôte> -d <base> -u <utilisateur> -p <mot_de_passe> -L fr_FR
+```
 
-* **Knowledge Management**: Includes a knowledge base and Frequently Asked Questions (FAQ) support, facilitating knowledge management. Allows you to capture, store, and share valuable information and solutions, empowering your team to resolve issues more effectively.
+Pour une instance existante déjà installée avec un autre thème : *Configuration > Générale > Personnalisation > Palette* → **Etichack**.
 
-* **Contract Management**: Offers comprehensive contract management capabilities, including managing contracts, contacts, and associated documents related to inventory items. Aligns with ITIL's Supplier Management process, ensuring you have control and visibility over your contracts and vendor relationships.
+## Suivre les nouvelles versions de GLPI
 
-* **Financial Management for IT Services**: Assists in managing financial information, such as purchase orders, warranty details, and depreciation. Aligns with ITIL's Financial Management for IT Services process, helping you optimize IT spending and investments.
+Le premier commit (`upstream/12.0.2`) est l'archive officielle non modifiée. Pour passer à une version ultérieure :
 
-* **Asset Reservation**: Offers asset reservation functionality, allowing you to reserve IT assets for specific purposes or periods. Aligns with ITIL's Demand Management process, ensuring resources are allocated effectively based on demand.
+```bash
+git checkout -b upstream-next upstream/12.0.2
+git rm -rq . && tar xzf glpi-<version>.tgz --strip-components=1
+git add -A && git commit -m "Import GLPI <version>" && git tag upstream/<version>
+git checkout main && git merge upstream-next
+# Puis réappliquer ce qui est généré :
+python3 branding/brand_locales.py locales           # traductions rebrandées
+python3 branding/make_logo.py public/pics           # si GLPI a modifié ses logos
+php bin/console build:compile_scss --file=css/core_palettes
+php bin/console build:generate_code_manifest        # manifeste d'intégrité
+```
 
-* **Data Center Infrastructure Management (DCIM)**: Provides features for managing data center infrastructure, enhancing control over critical assets.
+## Scripts de branding
 
-* **Software and License Management**: Includes functionality for managing software and licenses, ensuring compliance and cost control.
+- `branding/make_logo.py` : génère tous les logos (SVG à texte vectorisé + PNG aux dimensions d'origine) et le favicon. Couleurs en tête de fichier. Nécessite `fonttools`, `rsvg-convert` et ImageMagick.
+- `branding/brand_locales.py` : régénère les `.mo` avec les chaînes rebrandées. Nécessite `polib`.
 
-* **Impact Analysis**: Supports impact analysis, helping assess the potential consequences of changes or incidents on IT services.
+## Licence et crédits
 
-* **Service Catalog (with SLM)**: Includes service catalog features, often linked with Service Level Management (SLM), to define and manage available services.
+Etichack Desk est distribué sous **GNU GPL v3** (voir [LICENSE](LICENSE)), comme GLPI dont il dérive.
 
-* **Entity Separation**: Offers entity separation features, allowing distinct management of different organizational units or entities.
-
-* **Project Management**: Supports project management, helping organize and track projects and associated tasks.
-
-* **Intervention Planning**: Offers intervention planning capabilities for scheduling and managing on-site interventions.
-
-Moreover, supports many [plugins](http://plugins.glpi-project.org) that provide additional features.
-
-## Demonstration
-
-Check GLPI features by asking for a free personal demonstration on **[glpi-network.cloud](https://www.glpi-network.cloud)**
-
-## License
-
-![license](https://img.shields.io/github/license/glpi-project/glpi.svg)
-
-It is distributed under the GNU GENERAL PUBLIC LICENSE Version 3 - please consult the file called [LICENSE](https://raw.githubusercontent.com/glpi-project/glpi/main/LICENSE) for more details.
-
-## Some screenshots
-
-**Tickets**
-
-![Tickets Timeline](/public/pics/screenshots/ticket.png)
-
-**DCIM**
-
-![DCIM drag&drop](/public/pics/screenshots/dcim_racks_draganddrop.gif)
-
-**Assets**
-
-![asset view](/public/pics/screenshots/asset.png)
-
-**Dashboards**
-
-![Asset dashboard](/public/pics/screenshots/dashboard.png)
-
-## Prerequisites
-
-* A web server (Apache, Nginx, IIS, etc.)
-* MariaDB >= 10.11 or MySQL >= 8.0
-* PHP >= 8.3
-* Mandatory PHP extensions:
-    - dom, fileinfo, filter, libxml, simplexml, xmlreader, xmlwriter (these are enabled in PHP by default)
-    - bcmath (QRCode generation)
-    - curl (access to remote resources, like inventory agents, marketplace API, RSS feeds, ...)
-    - gd (pictures handling)
-    - intl (internationalization)
-    - mbstring (multibyte chars support and charset conversion)
-    - mysqli (communication with database server)
-    - openssl (email sending using SSL/TLS, encrypted communication with inventory agents and OAuth 2.0 authentication)
-    - zlib (handling of compressed communication with inventory agents, installation of gzip packages from marketplace, PDF generation)
-* Suggested PHP extensions
-    - bz2, phar and zip (support of most common packages formats in marketplace)
-    - exif (security enhancement on images validation)
-    - ldap (usage of authentication through remote LDAP server)
-    - Zend OPcache (improve performances)
- * Supported browsers:
-    - Edge
-    - Firefox (including 2 latest ESR versions)
-    - Chrome
-
-Please, consider using browsers on editor's supported version
-
-
-## Download
-
-See :
-* [releases](https://github.com/glpi-project/glpi/releases) for tarball packages.
-
-
-## Documentation
-
-* [GLPI Administrator](https://glpi-install.readthedocs.io)
-    * Install & Update
-    * Command line tools
-    * Timezones
-    * Advanced configuration
-    * [Contribute to this documentation!](https://github.com/glpi-project/doc-install)
-
-* [GLPI User](https://glpi-user-documentation.readthedocs.io)
-    * First Steps with GLPI
-    * Overview of all modules
-    * Configuration & Administration
-    * Plugins & Marketplace
-    * GLPI command-line interface
-    * [Contribute to this documentation!](https://github.com/glpi-project/doc)
-
-* [GLPI Developer](https://glpi-developer-documentation.readthedocs.io)
-    * Source Code management
-    * Coding standards
-    * Developer API
-    * Plugins Guidelines
-    * Packaging
-    * [Contribute to this documentation!](https://github.com/glpi-project/docdev)
-
-* [GLPI Agent](https://glpi-agent.readthedocs.io)
-    * Installation (Windows / Linux / Mac OS / Source)
-    * Configuration / Settings
-    * Usage / Execution mode
-    * Tasks / HTTP Interface / Plugins
-    * Bug reporting / Man pages
-    * [Contribute to this documentation!](https://github.com/glpi-project/doc-agent)
-
-* [GLPI Plugins](https://glpi-plugins.readthedocs.io)
-    * Usage and features for some GLPI plugins
-    * [Contribute to this documentation!](https://github.com/pluginsglpi/doc)
-
-## Additional resources
-
-* [Official website](http://glpi-project.org)
-* [Demo](https://www.glpi-network.cloud)
-* [Translations on transifex service](https://app.transifex.com/glpi/GLPI/dashboard/)
-* [Issues](https://github.com/glpi-project/glpi/issues)
-* [Suggestions](http://suggest.glpi-project.org)
-* [Forum](http://forum.glpi-project.org)
-* [Development documentation](http://glpi-developer-documentation.readthedocs.io/en/master/)
-* [Plugin directory](http://plugins.glpi-project.org)
-* [Plugin development documentation](http://glpi-developer-documentation.readthedocs.io/en/master/plugins/index.html)
-
-
-## Support
-GLPI is a living software. Improvements are continuously made, new functionalities are being developed, and issues are being fixed.
-
-To ease support and development, we need your help when encountering issues.
+GLPI — Copyright (C) 2015-2026 Teclib' and contributors, Copyright (C) 2003-2014 INDEPNET Development Team. « GLPI » est une marque de Teclib' ; Etichack Desk n'est ni affilié à Teclib' ni approuvé par Teclib'. Le README d'origine est conservé dans [README.GLPI.md](README.GLPI.md).
